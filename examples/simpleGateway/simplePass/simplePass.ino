@@ -21,7 +21,7 @@
 */
 
 //Librarie(s):
-#include <J1708_T4.h>
+#include "J1708_T4.h"
 
 bool stringComplete = false;  // Flag to indicate whether the string is complete
 String inputString = "";      // A String to hold incoming data
@@ -38,14 +38,18 @@ void setup() {
   j1708_3.begin(3);
   j1708_4.begin(4);
 
-  //Forward filtered traffic to Serial Port 4
-  j1708_3.link(&j1708_4);
+  // //Forward filtered traffic to Serial Port 4
+  // j1708_3.link(&j1708_4);
 
-  //Forward filtered traffic to Serial Port 3
-  j1708_4.link(&j1708_3);
+  // //Forward filtered traffic to Serial Port 3
+  // j1708_4.link(&j1708_3);
 
   //Serial command buffer
   inputString.reserve(256);
+
+  j1708_3.ShowChecksum=true;
+  j1708_4.ShowChecksum=true;
+  
 }
 
 void loop() {
